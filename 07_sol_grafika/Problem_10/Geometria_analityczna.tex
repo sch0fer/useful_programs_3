@@ -1,29 +1,21 @@
-% !TeX program = pdflatex
+% !TeX program = xelatex
 % Skrypt na podstawie "Analytic Geometry" (dostarczona notatka HTML).
-% RYSUNEK 01--20: propozycje ilustracji do samodzielnego wykonania w TikZiT.
-% Nie ma tu gotowych ilustracji ani odwołań do nieistniejących plików.
-% Po wykonaniu rysunku można wstawić go w zaznaczonym miejscu, np.:
-% \begin{figure}[htbp]
-%   \centering
-%   \input{rysunki/rysunek01.tikz}
-%   \caption{Podpis opisujący ilustrację.}
-%   \label{fig:rysunek01}
-% \end{figure}
-% Jeżeli TikZiT eksportuje samodzielny PDF, można użyć \includegraphics.
+% Rysunki TikZ przygotowane w stylu zgodnym z TikZiT.
 
 \documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage{fontspec}
+\setmainfont{Arial}
 \usepackage[polish]{babel}
-\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{geometry}
 \usepackage{graphicx}
-\usepackage{tikz} % pakiet do późniejszego wstawienia ilustracji z TikZiT
+\usepackage{tikz}
+\usetikzlibrary{calc}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\input{geometria.tikzstyles}
 \geometry{left=25mm,right=25mm,top=22mm,bottom=22mm}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
@@ -94,8 +86,16 @@ Rozważmy płaszczyznę euklidesową, na której nie wyróżniliśmy jeszcze ża
 
 Dwie prostopadłe osie przecinające się w punkcie $O$ tworzą podstawę prostokątnego układu współrzędnych.
 
-% RYSUNEK 01 (TikZiT): kolejne etapy konstrukcji układu: pusta płaszczyzna,
-% prosta x, wyróżniony punkt O, prostopadła oś y; na końcu dodatnie zwroty osi.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.65cm,y=.65cm]
+        \draw[os] (-3,0)--(3.4,0) node[right] {$x$};
+        \draw[os] (0,-2)--(0,2.6) node[above] {$y$};
+        \fill (0,0) circle (1.5pt) node[below left] {$O$};
+    \end{tikzpicture}
+    \caption{Prostopadłe osie układu kartezjańskiego i początek $O$.}
+    \label{fig:osie}
+\end{figure}
 
 \subsection{Wybór jednostki długości}
 
@@ -105,8 +105,24 @@ Na osi $x$ zaznaczamy punkty odpowiadające liczbom $1,2,3,\ldots$ oraz $-1,-2,-
 
 Dzięki temu każdej osi przyporządkowujemy liczbową skalę. Punktowi $O$ odpowiada na obu osiach liczba zero.
 
-% RYSUNEK 02 (TikZiT): osie x i y z jednakową podziałką, punkt O=(0,0),
-% jednostki 1 oraz -1, dodatnie i ujemne wartości współrzędnych.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.55cm,y=.55cm]
+        \draw[os] (-3,0)--(3.5,0) node[right] {$x$};
+        \draw[os] (0,-2.5)--(0,3) node[above] {$y$};
+        \foreach \x in {-2,-1,1,2,3} {
+            \draw (\x,.08)--(\x,-.08);
+            \node[below=2pt] at (\x,0) {\scriptsize $\x$};
+        }
+        \foreach \y in {-2,-1,1,2} {
+            \draw (.08,\y)--(-.08,\y);
+            \node[left=2pt] at (0,\y) {\scriptsize $\y$};
+        }
+        \fill (0,0) circle (1.5pt) node[below left] {$O$};
+    \end{tikzpicture}
+    \caption{Jednakowa jednostka i podziałka na obu osiach.}
+    \label{fig:podzialka}
+\end{figure}
 
 \subsection{Współrzędne punktu}
 
@@ -118,8 +134,24 @@ Punkt $A$ wyznacza pierwszą współrzędną $x$, a punkt $B$ drugą współrzę
 \end{equation}
 Liczba $x$ jest odciętą, a liczba $y$ rzędną punktu $P$. Obie mogą być dodatnie, ujemne lub równe zeru. Początek układu ma współrzędne $O=(0,0)$.
 
-% RYSUNEK 03 (TikZiT): punkt P=(3,2), rzuty A=(3,0) i B=(0,2),
-% linie pomocnicze prostopadłe do osi, podziałka i oznaczenia x, y.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.6cm,y=.6cm]
+        \draw[os] (-1,0)--(4.5,0) node[right] {$x$};
+        \draw[os] (0,-1)--(0,3.4) node[above] {$y$};
+        \coordinate (P) at (3,2);
+        \coordinate (A) at (3,0);
+        \coordinate (B) at (0,2);
+        \draw[pomoc] (P)--(A) (P)--(B);
+        \draw[wektor] (0,0)--(P) node[above right] {$P=(3,2)$};
+        \fill (P) circle (1.7pt);
+        \fill (A) circle (1.4pt) node[below] {$A=(3,0)$};
+        \fill (B) circle (1.4pt) node[left] {$B=(0,2)$};
+        \fill (0,0) circle (1.4pt) node[below left] {$O$};
+    \end{tikzpicture}
+    \caption{Rzuty punktu $P=(3,2)$ na osie współrzędnych.}
+    \label{fig:wspolrzedne-punktu}
+\end{figure}
 
 Wybór początku, osi, ich zwrotów i wspólnej jednostki długości pozwolił nam opisać płaszczyznę euklidesową za pomocą współrzędnych kartezjańskich. Płaszczyznę taką utożsamiamy w wybranym układzie z
 \begin{equation}
@@ -139,8 +171,24 @@ Różnice ich współrzędnych określają przesunięcia wzdłuż osi $x$ i $y$.
     \boxed{d(P_1,P_2)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.}
 \end{equation}
 
-% RYSUNEK 04 (TikZiT): punkty P_1=(1,1) i P_2=(4,5), trójkąt prostokątny
-% z przyprostokątnymi |x_2-x_1|=3 i |y_2-y_1|=4, przeciwprostokątna d=5.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.48cm,y=.48cm]
+        \draw[os] (-.5,0)--(5.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,6) node[above] {$y$};
+        \coordinate (P) at (1,1);
+        \coordinate (Q) at (4,5);
+        \coordinate (R) at (4,1);
+        \draw[wektor] (P)--(Q) node[midway,above left] {$d=5$};
+        \draw[bok] (P)--(R) node[midway,below] {$3$};
+        \draw[bok] (R)--(Q) node[midway,right] {$4$};
+        \draw (3.75,1)--(3.75,1.25)--(4,1.25);
+        \fill (P) circle (1.7pt) node[below left] {$P_1=(1,1)$};
+        \fill (Q) circle (1.7pt) node[above right] {$P_2=(4,5)$};
+    \end{tikzpicture}
+    \caption{Odległość między punktami i trójkąt prostokątny $3$--$4$--$5$.}
+    \label{fig:odleglosc}
+\end{figure}
 
 \begin{przyklad}
 Dla punktów $P_1=(1,1)$ oraz $P_2=(4,5)$ mamy
@@ -164,8 +212,23 @@ Jeżeli $P_1=(1,1)$ i $P_2=(4,5)$, to środek odcinka ma współrzędne
 \end{equation*}
 \end{przyklad}
 
-% RYSUNEK 05 (TikZiT): odcinek P_1P_2 z zaznaczonym środkiem M,
-% jednakowe oznaczenia długości obu połówek odcinka i współrzędne punktów.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.65cm,y=.65cm]
+        \coordinate (P) at (1,1);
+        \coordinate (Q) at (4,5);
+        \coordinate (M) at (2.5,3);
+        \draw[bok] (P)--(Q);
+        \draw[wektor] (P)--(M);
+        \draw[wektor] (M)--(Q);
+        \draw[line width=.7pt] (2.1,3.3)--(2.9,2.7);
+        \fill (P) circle (1.7pt) node[below left] {$P_1=(1,1)$};
+        \fill (M) circle (1.7pt) node[below right] {$M=(\frac52,3)$};
+        \fill (Q) circle (1.7pt) node[above right] {$P_2=(4,5)$};
+    \end{tikzpicture}
+    \caption{Środek $M$ dzieli odcinek $P_1P_2$ na dwie równe części.}
+    \label{fig:srodek-odcinka}
+\end{figure}
 
 \subsection{Działania na współrzędnych punktów}
 
@@ -191,8 +254,23 @@ Na płaszczyźnie przedstawiamy go za pomocą strzałki skierowanej od punktu $P
 
 Wektory służą zarówno do opisu obiektów geometrycznych, jak i do opisu wielkości fizycznych: prędkości, przyspieszenia, siły czy natężenia pola elektrycznego.
 
-% RYSUNEK 06 (TikZiT): punkty P_1 i P_2, strzałka od P_1 do P_2,
-% zaznaczone składowe x_2-x_1 i y_2-y_1.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.6cm,y=.6cm]
+        \draw[os] (-1,0)--(5,0) node[right] {$x$};
+        \draw[os] (0,-1)--(0,4) node[above] {$y$};
+        \coordinate (P) at (1,1);
+        \coordinate (Q) at (4,3);
+        \draw[wektor] (P)--(Q) node[midway,above left] {$\overrightarrow{P_1P_2}$};
+        \draw[pomoc] (P)--(4,1)--(Q);
+        \node[below] at (2.5,1) {$x_2-x_1$};
+        \node[right] at (4,2) {$y_2-y_1$};
+        \fill (P) circle (1.5pt) node[below left] {$P_1$};
+        \fill (Q) circle (1.5pt) node[above right] {$P_2$};
+    \end{tikzpicture}
+    \caption{Wektor między punktami oraz jego składowe.}
+    \label{fig:wektor-miedzy-punktami}
+\end{figure}
 
 \section{Przestrzeń kartezjańska o większej liczbie wymiarów}
 
@@ -208,8 +286,25 @@ Współrzędne punktu zapisujemy odpowiednio:
 \end{align*}
 W ogólnym przypadku przestrzeń $n$-wymiarową opisujemy za pomocą $n$ współrzędnych. Nawet jeśli nie możemy przedstawić przestrzeni o więcej niż trzech wymiarach na zwykłym rysunku, możemy wykonywać w niej obliczenia algebraiczne.
 
-% RYSUNEK 07 (TikZiT): prawoskrętny układ przestrzenny x,y,z,
-% punkt P=(2,3,4), rzuty na płaszczyzny i osie; linie pomocnicze przerywane.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.58cm,y=.58cm]
+        \coordinate (O) at (0,0);
+        \coordinate (X) at (4,0);
+        \coordinate (Y) at (-2,1.5);
+        \coordinate (Z) at (0,4);
+        \coordinate (P) at (1.5,3.5);
+        \draw[os] (O)--(X) node[right] {$x$};
+        \draw[os] (O)--(Y) node[left] {$y$};
+        \draw[os] (O)--(Z) node[above] {$z$};
+        \draw[pomoc] (P)--(1.5,0) (P)--(-1.5,1.5);
+        \draw[wektor] (O)--(P) node[above right] {$P$};
+        \fill (P) circle (1.7pt);
+        \fill (O) circle (1.4pt) node[below right] {$O$};
+    \end{tikzpicture}
+    \caption{Trójwymiarowy układ kartezjański i rzut punktu na osie.}
+    \label{fig:uklad-3d}
+\end{figure}
 
 \section{Wektory}
 
@@ -243,8 +338,20 @@ Niech $\vect{a}=[3,4]$. Wówczas $\norm{\vect{a}}=5$, więc
 \end{equation*}
 \end{przyklad}
 
-% RYSUNEK 08 (TikZiT): wektor a=[3,4] i odpowiadający mu wektor jednostkowy
-% a-hat=[3/5,4/5], oba zaczepione w O, zaznaczone długości 5 i 1.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.55cm,y=.55cm]
+        \draw[os] (-.5,0)--(6.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,5) node[above] {$y$};
+        \draw[wektor] (0,0)--(3,4) node[above left] {$\vect{a}=[3,4]$};
+        \draw[wektorB] (4.4,0)--(5,0.8) node[above right] {$\hat{\vect{a}}$};
+        \fill (0,0) circle (1.4pt) node[below left] {$O$};
+        \node[below] at (1.5,-.05) {$\norm{\vect{a}}=5$};
+        \node[below] at (4.7,-.05) {$\norm{\hat{\vect{a}}}=1$};
+    \end{tikzpicture}
+    \caption{Wektor $\vect{a}$ oraz jego znormalizowany wektor jednostkowy.}
+    \label{fig:wektor-jednostkowy}
+\end{figure}
 
 \subsection{Przestrzeń afiniczna}
 
@@ -261,8 +368,20 @@ Rozróżniamy:
     \item \textbf{wektor swobodny} -- określony przez swoje składowe, a dla wektora niezerowego także przez długość, kierunek i zwrot, niezależnie od punktu przyłożenia.
 \end{itemize}
 
-% RYSUNEK 09 (TikZiT): dwie równoległe strzałki o jednakowych składowych [1,2],
-% od (0,0) do (1,2) oraz od (2,1) do (3,3), z podpisami a i b.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.7cm,y=.7cm]
+        \draw[os] (-.5,0)--(4.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,4) node[above] {$y$};
+        \draw[wektor] (0,0)--(1,2) node[above left] {$\vect{a}=[1,2]$};
+        \draw[wektorB] (2,1)--(3,3) node[above right] {$\vect{b}=[1,2]$};
+        \draw[pomoc] (0,0)--(2,1);
+        \fill (0,0) circle (1.3pt);
+        \fill (2,1) circle (1.3pt);
+    \end{tikzpicture}
+    \caption{Równoległe reprezentacje tego samego wektora swobodnego.}
+    \label{fig:wektor-swobodny}
+\end{figure}
 
 Formalne rozróżnienie punktów i wektorów umożliwia pojęcie \textbf{przestrzeni afinicznej}. Punkty określają położenie, natomiast wektory opisują przesunięcia. Różnica dwóch punktów jest wektorem, a dodanie wektora do punktu daje nowy punkt. Wektory swobodne można przedstawiać za pomocą strzałek przesuniętych równolegle bez zmiany ich składowych.
 
@@ -292,8 +411,21 @@ a wektor w przestrzeni trójwymiarowej w postaci
 \end{equation}
 Liczby $a_x,a_y,a_z$ są składowymi wektora w bazie kartezjańskiej. Określają przesunięcia ze znakiem wzdłuż odpowiednich osi.
 
-% RYSUNEK 10 (TikZiT): wektory bazowe i-hat, j-hat oraz wektor a=[3,2]
-% rozłożony na składowe a_x i-hat oraz a_y j-hat.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.65cm,y=.65cm]
+        \draw[os] (-.5,0)--(4.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,3.5) node[above] {$y$};
+        \draw[wektor] (0,0)--(1,0) node[below] {$\ihat$};
+        \draw[wektorB] (0,0)--(0,1) node[left] {$\jhat$};
+        \draw[pomoc] (0,0)--(3,0)--(3,2);
+        \draw[wektorC] (0,0)--(3,2) node[above right] {$\vect{a}=[3,2]$};
+        \node[below] at (1.5,0) {$a_x\ihat$};
+        \node[right] at (3,1) {$a_y\jhat$};
+    \end{tikzpicture}
+    \caption{Rozkład wektora na składowe w standardowej bazie.}
+    \label{fig:baza}
+\end{figure}
 
 \paragraph{Inne układy współrzędnych.}
 W zależności od symetrii problemu można stosować również inne sposoby opisu położenia punktów:
@@ -304,10 +436,47 @@ W zależności od symetrii problemu można stosować również inne sposoby opis
 \end{itemize}
 Współrzędne biegunowe i sferyczne są tutaj sposobami opisu położenia punktów, a nie składowymi wektora w jednej ustalonej bazie kartezjańskiej. Nie należy utożsamiać tych dwóch pojęć.
 
-% RYSUNEK 11 (TikZiT): porównanie współrzędnych kartezjańskich i biegunowych
-% tego samego punktu P: x,y,r,theta (kąt od dodatniej osi x).
-% RYSUNEK 12 (TikZiT): współrzędne sferyczne; r od O do P,
-% theta w płaszczyźnie xy, phi jako elewacja nad płaszczyzną xy.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.65cm,y=.65cm]
+        \draw[os] (-.5,0)--(4.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,3.5) node[above] {$y$};
+        \coordinate (P) at (3,2);
+        \draw[pomoc] (P)--(3,0) node[below] {$x$};
+        \draw[pomoc] (P)--(0,2) node[left] {$y$};
+        \draw[wektor] (0,0)--(P) node[midway,above left] {$r$};
+        \draw (0.65,0) arc (0:33.69:.65);
+        \node at (1,.3) {$\theta$};
+        \fill (P) circle (1.6pt) node[above right] {$P=(3,2)$};
+        \node[below right] at (2.1,.4) {$r=\sqrt{13}$};
+    \end{tikzpicture}
+    \caption{Ten sam punkt opisany współrzędnymi kartezjańskimi i biegunowymi.}
+    \label{fig:wspolrzedne-biegunowe}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.62cm,y=.62cm]
+        \coordinate (O) at (0,0);
+        \coordinate (X) at (3.8,0);
+        \coordinate (Y) at (-1.6,1);
+        \coordinate (Z) at (0,3.5);
+        \coordinate (Q) at (1.7,1);
+        \coordinate (P) at (1.7,2.6);
+        \draw[os] (O)--(X) node[right] {$x$};
+        \draw[os] (O)--(Y) node[left] {$y$};
+        \draw[os] (O)--(Z) node[above] {$z$};
+        \draw[pomoc] (O)--(Q)--(P) (O)--(P);
+        \draw[wektor] (O)--(P) node[midway,left] {$r$};
+        \node[below] at (1.1,.05) {$\theta$};
+        \node[right] at (Q) {$\varphi$};
+        \fill (Q) circle (1.3pt);
+        \fill (P) circle (1.6pt) node[above right] {$P$};
+        \fill (O) circle (1.3pt) node[below right] {$O$};
+    \end{tikzpicture}
+    \caption{Rzut promienia na płaszczyznę $xy$ oraz kąt elewacji $\varphi$.}
+    \label{fig:wspolrzedne-sferyczne}
+\end{figure}
 
 \paragraph{Współrzędne w innej bazie.}
 Niech $\{\vect{b}_1,\vect{b}_2,\vect{b}_3\}$ będzie dowolną bazą przestrzeni $\R^3$. Wówczas wektor $\vect{v}$ można zapisać jednoznacznie jako
@@ -347,9 +516,21 @@ Dla $\vect{a}=[2,1]$ oraz $\vect{b}=[1,2]$ otrzymujemy
 \end{equation*}
 \end{przyklad}
 
-% RYSUNEK 13 (TikZiT): a=[2,1], b=[1,2], a+b=[3,3] w jednym układzie;
-% kopie przesunięte równolegle od końców a oraz b, pełny równoległobok.
-% Jest to odpowiednik drugiego przykładu wykresu wektorów w notatce HTML.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.55cm,y=.55cm]
+        \draw[os] (-.5,0)--(4.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,4.2) node[above] {$y$};
+        \draw[wektor] (0,0)--(2,1) node[below right] {$\vect{a}$};
+        \draw[wektorB] (2,1)--(3,3) node[right] {$\vect{b}$};
+        \draw[wektorC] (0,0)--(3,3) node[midway,above left] {$\vect{a}+\vect{b}$};
+        \draw[pomoc] (0,0)--(1,2)--(3,3);
+        \draw[pomoc] (2,1)--(3,3);
+        \fill (0,0) circle (1.3pt);
+    \end{tikzpicture}
+    \caption{Dodawanie wektorów metodą trójkąta i równoległoboku.}
+    \label{fig:dodawanie-wektorow}
+\end{figure}
 
 \subsection{Mnożenie wektora przez skalar}
 
@@ -365,8 +546,21 @@ Jeżeli $\vect{a}=[2,1]$, to $2\vect{a}=[4,2]$, natomiast
 $-\vect{a}=[-2,-1]$ i $\tfrac12\vect{a}=[1,\tfrac12]$.
 \end{przyklad}
 
-% RYSUNEK 14 (TikZiT): a=[2,1], 2a, -a i (1/2)a na wspólnej prostej,
-% jednakowy punkt początkowy O, rozróżnienie długości i zwrotów.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.65cm,y=.65cm]
+        \draw[os] (-3,0)--(5,0) node[right] {$x$};
+        \draw[os] (0,-1.7)--(0,2.5) node[above] {$y$};
+        \draw[pomoc] (-2,-1)--(4,2);
+        \draw[wektorB] (0,0)--(-2,-1) node[below left] {$-\vect{a}$};
+        \draw[wektor] (0,0)--(1,.5) node[above left] {$\frac12\vect{a}$};
+        \draw[wektor] (0,0)--(2,1) node[above left] {$\vect{a}$};
+        \draw[wektorC] (0,0)--(4,2) node[above right] {$2\vect{a}$};
+        \fill (0,0) circle (1.5pt) node[below right] {$O$};
+    \end{tikzpicture}
+    \caption{Mnożenie wektora przez dodatni i ujemny skalar.}
+    \label{fig:skalar}
+\end{figure}
 
 \subsection{Długość wektora}
 
@@ -403,9 +597,18 @@ Przykładowo wektor $[3,4]$ zaczepiony w początku układu rysujemy od punktu $(
 
 W przypadku dodawania wektorów na jednym rysunku możemy umieścić oba wektory oraz wektor wynikowy. Ilustrację sumy $[2,1]+[1,2]=[3,3]$ otrzymamy przez narysowanie odpowiedniego równoległoboku.
 
-% RYSUNEK 15 (TikZiT): a=[3,4] od (0,0) do (3,4) w układzie z równą skalą.
-% Odpowiednik pierwszego przykładu wykresu wektora w źródłowej notatce.
-% Nie przenosimy kodu matplotlib: wykonanie rysunków należy do studentów.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.55cm,y=.55cm]
+        \draw[os] (-.5,0)--(4.5,0) node[right] {$x$};
+        \draw[os] (0,-.5)--(0,5) node[above] {$y$};
+        \draw[wektor] (0,0)--(3,4) node[above right] {$\vect{a}=[3,4]$};
+        \draw[pomoc] (3,0)--(3,4);
+        \fill (0,0) circle (1.4pt) node[below left] {$O$};
+    \end{tikzpicture}
+    \caption{Wektor $\vect{a}=[3,4]$ narysowany w skali jednakowej na osiach.}
+    \label{fig:rysowanie-wektora}
+\end{figure}
 
 \subsection{Iloczyn skalarny}
 
@@ -450,8 +653,22 @@ Dla $\vect{a}=[1,2,3]$ i $\vect{b}=[2,-1,0]$ mamy
 Wektory są zatem prostopadłe.
 \end{przyklad}
 
-% RYSUNEK 16 (TikZiT): dwa niezerowe wektory ze wspólnym początkiem i kątem
-% theta; warianty: kąt ostry, prosty, rozwarty, podpisy znaku a dot b.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.53cm,y=.53cm]
+        \foreach \x/\ang/\sign in {0/45/{>0},5/90/{=0},10/135/{<0}} {
+            \draw[os] (\x-.2,0)--(\x+2.2,0);
+            \draw[wektor] (\x,0)--(\x+1.6,0) node[midway,below] {$\vect{a}$};
+            \draw[wektorB] (\x,0)--++(\ang:1.6) node[midway,above] {$\vect{b}$};
+            \node[below] at (\x+1,-1.05) {$\vect{a}\cdot\vect{b}\sign$};
+        }
+        \node at (1,.45) {$45^\circ$};
+        \node at (6, .45) {$90^\circ$};
+        \node at (11,.45) {$135^\circ$};
+    \end{tikzpicture}
+    \caption{Znak iloczynu skalarnego dla kąta ostrego, prostego i rozwartego.}
+    \label{fig:iloczyn-skalarny-kat}
+\end{figure}
 
 \subsection{Iloczyn wektorowy}
 
@@ -497,11 +714,26 @@ Dla $\vect{a}=[2,0,0]$ i $\vect{b}=[0,3,0]$ mamy
 Wektor wynikowy jest skierowany wzdłuż dodatniej osi $z$, a jego długość jest równa polu prostokąta o bokach $2$ i $3$.
 \end{przyklad}
 
-% RYSUNEK 17 (TikZiT): układ prawoskrętny; a,b w jednej płaszczyźnie,
-% c=a x b prostopadły do niej, oznaczenie kąta theta, strzałka zwrotu
-% zgodna z regułą prawej dłoni; można pokazać również b x a=-c.
-% Źródłowa notatka wspomina istnienie szczególnego iloczynu w 7D.
-% Nie rozwijamy tego zagadnienia, ponieważ omawiamy zwykły iloczyn w R^3.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.6cm,y=.6cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (2.5,0);
+        \coordinate (B) at (-1,1.5);
+        \coordinate (C) at (0,2.8);
+        \draw[os] (O)--(3.2,0) node[right] {$x$};
+        \draw[os] (O)--(-1.6,2.4) node[above left] {$y$};
+        \draw[os] (O)--(0,3.4) node[above] {$z$};
+        \path[plaszczyzna] (O)--(A)--($(A)+(B)$)--(B)--cycle;
+        \draw[bok] (O)--(A)--($(A)+(B)$)--(B)--cycle;
+        \draw[wektor] (O)--(A) node[below right] {$\vect{a}$};
+        \draw[wektorB] (O)--(B) node[above left] {$\vect{b}$};
+        \draw[wektorC] (O)--(C) node[above right] {$\vect{a}\times\vect{b}$};
+        \fill (O) circle (1.4pt);
+    \end{tikzpicture}
+    \caption{Iloczyn wektorowy jest prostopadły do płaszczyzny wektorów.}
+    \label{fig:iloczyn-wektorowy}
+\end{figure}
 
 \subsection{Iloczyn mieszany}
 
@@ -573,8 +805,21 @@ Niech $\vect{a}=[3,4]$ i $\vect{b}=[2,0]$. Wówczas
 \end{equation*}
 \end{przyklad}
 
-% RYSUNEK 18 (TikZiT): wektory a i b ze wspólnym początkiem, rzut a na b,
-% prostopadła od końca a do prostej wzdłuż b i oznaczenie kąta prostego.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.58cm,y=.58cm]
+        \draw[os] (-.5,0)--(4.7,0) node[right] {$x$};
+        \draw[os] (0,-.6)--(0,3.1) node[above] {$y$};
+        \draw[wektorB] (0,0)--(4,0) node[below right] {$\vect{b}$};
+        \draw[wektor] (0,0)--(3,2.4) node[above] {$\vect{a}$};
+        \draw[wektorC] (0,0)--(3,0) node[midway,below] {$\proj_{\vect{b}}\vect{a}$};
+        \draw[pomoc] (3,2.4)--(3,0);
+        \draw (2.78,0)--(2.78,.22)--(3,.22);
+        \fill (0,0) circle (1.4pt) node[below left] {$O$};
+    \end{tikzpicture}
+    \caption{Rzut wektora $\vect{a}$ na kierunek wektora $\vect{b}$.}
+    \label{fig:rzut-wektora}
+\end{figure}
 
 \subsubsection{Praca siły}
 
@@ -596,8 +841,22 @@ $\vect{d}=[2,0,0]\,\mathrm{m}$. Praca wynosi
 \end{equation*}
 \end{przyklad}
 
-% RYSUNEK 19a (TikZiT): ciało, przesunięcie d wzdłuż poziomej osi,
-% siła F pod kątem theta, zaznaczona składowa siły równoległa do przesunięcia.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.62cm,y=.62cm]
+        \draw[os] (-.5,0)--(5.5,0) node[right] {$x$};
+        \draw[wektorC] (0,0)--(4,0) node[midway,below] {$\vect{d}$};
+        \draw[wektor] (1,0)--(3.4,2) node[above right] {$\vect{F}$};
+        \draw[pomoc] (1,0)--(3.4,0);
+        \draw[wektorB] (1,0)--(3.4,0) node[midway,below=12pt] {$F_{\parallel}$};
+        \draw (1.65,0) arc (0:39.8:.65);
+        \node at (1.95,.28) {$\theta$};
+        \draw[rounded corners=1pt,fill=gray!15] (-.3,-.25) rectangle (.3,.25);
+        \node at (0,0) {\scriptsize ciało};
+    \end{tikzpicture}
+    \caption{Składowa siły równoległa do przesunięcia wykonuje pracę.}
+    \label{fig:praca}
+\end{figure}
 
 \subsubsection{Moment siły}
 
@@ -612,8 +871,24 @@ Dla $\vect{r}=[\tfrac12,0,0]\,\mathrm{m}$ i $\vect{F}=[0,20,0]\,\mathrm{N}$
 otrzymujemy $\vect{M}=[0,0,10]\,\mathrm{N}\,\mathrm{m}$.
 \end{przyklad}
 
-% RYSUNEK 19b (TikZiT): punkt O, ramię r, siła F przyłożona na jego końcu,
-% moment M=r x F prostopadły do płaszczyzny r i F (reguła prawej dłoni).
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.65cm,y=.65cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (3,0);
+        \draw[os] (-.5,0)--(4.5,0);
+        \draw[wektor] (O)--(A) node[midway,below] {$\vect{r}$};
+        \draw[wektorB] (A)--(3,2.2) node[above] {$\vect{F}$};
+        \draw[wektorC] (3.8,.4) arc (20:340:.45);
+        \draw (4.25,.4) circle (.12);
+        \fill (4.25,.4) circle (1.1pt);
+        \node[right] at (4.45,.4) {$\vect{M}=\vect{r}\times\vect{F}$};
+        \fill (O) circle (1.5pt) node[below left] {$O$};
+        \fill (A) circle (1.5pt);
+    \end{tikzpicture}
+    \caption{Ramię siły i moment skierowany prostopadle do płaszczyzny rysunku.}
+    \label{fig:moment-sily}
+\end{figure}
 
 \subsubsection{Pole równoległoboku i trójkąta}
 
@@ -633,8 +908,26 @@ Dane są wektory $\vect{a}=[3,0,0]$, $\vect{b}=[1,2,0]$. Mamy
 $\vect{a}\times\vect{b}=[0,0,6]$. Pole równoległoboku wynosi $6$, a pole trójkąta $3$.
 \end{przyklad}
 
-% RYSUNEK 20a (TikZiT): równoległobok wyznaczony przez a,b, kąt theta,
-% wysokość h=|b| sin(theta), przekątna dzieląca figurę na dwa trójkąty.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.55cm,y=.55cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (3.5,0);
+        \coordinate (B) at (1.2,2);
+        \coordinate (C) at (4.7,2);
+        \path[plaszczyzna] (O)--(A)--(C)--(B)--cycle;
+        \draw[bok] (O)--(A)--(C)--(B)--cycle;
+        \draw[wektor] (O)--(A) node[midway,below] {$\vect{a}$};
+        \draw[wektorB] (O)--(B) node[midway,left] {$\vect{b}$};
+        \draw[wektorC] (O)--(C) node[midway,above] {$\vect{a}+\vect{b}$};
+        \draw[pomoc] (B)--(1.2,0);
+        \node[right] at (1.2,1) {$h$};
+        \draw (0.65,0) arc (0:59:.65);
+        \node at (1,.38) {$\theta$};
+    \end{tikzpicture}
+    \caption{Pole równoległoboku: podstawa razy wysokość.}
+    \label{fig:pole-rownolegloboku}
+\end{figure}
 
 \subsubsection{Objętość równoległościanu}
 
@@ -646,8 +939,31 @@ Wektor $\vect{b}\times\vect{c}$ jest prostopadły do podstawy, a jego długość
 
 W tym wzorze pionowe kreski oznaczają wartość bezwzględną liczby, a nie długość wektora.
 
-% RYSUNEK 20b (TikZiT): równoległościan rozpięty na a,b,c; podstawa b,c,
-% wektor b x c prostopadły do podstawy, wysokość h jako rzut a na normalną.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.58cm,y=.58cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (2.5,.5);
+        \coordinate (B) at (-.8,1);
+        \coordinate (C) at (0,1.8);
+        \coordinate (AB) at (1.7,1.5);
+        \coordinate (AC) at (2.5,2.3);
+        \coordinate (BC) at (-.8,2.8);
+        \coordinate (ABC) at (1.7,3.3);
+        \path[plaszczyzna] (O)--(B)--(BC)--(C)--cycle;
+        \draw[bok] (O)--(A)--(AB)--(B)--cycle;
+        \draw[bok] (O)--(C)--(AC)--(A);
+        \draw[bok] (B)--(BC)--(ABC)--(AB);
+        \draw[bok] (C)--(BC) (AC)--(ABC);
+        \draw[wektor] (O)--(A) node[midway,below] {$\vect{a}$};
+        \draw[wektorB] (O)--(B) node[midway,left] {$\vect{b}$};
+        \draw[wektorC] (O)--(C) node[midway,left] {$\vect{c}$};
+        \draw[wektorC] (O)--(2.1,0) node[midway,above] {$\vect{b}\times\vect{c}$};
+        \fill (O) circle (1.3pt);
+    \end{tikzpicture}
+    \caption{Równoległościan rozpięty na trzech wektorach.}
+    \label{fig:objetosc-rownolegloscianu}
+\end{figure}
 
 \subsubsection{Objętość czworościanu}
 
@@ -661,8 +977,29 @@ Współczynnik $1/6$ wynika z tego, że podstawa czworościanu jest trójkątem 
 Dla $\vect{a}=[1,0,0]$, $\vect{b}=[0,2,0]$, $\vect{c}=[0,0,3]$ wartość bezwzględna iloczynu mieszanego wynosi $6$. Odpowiadający im równoległościan ma objętość $6$, a czworościan objętość $1$.
 \end{przyklad}
 
-% RYSUNEK 20c (TikZiT): czworościan o wierzchołkach O,A,B,C,
-% wektory a=OA, b=OB, c=OC i odpowiadający im równoległościan.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.58cm,y=.58cm]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (3,0);
+        \coordinate (B) at (1.1,1.5);
+        \coordinate (C) at (1.2,3);
+        \path[plaszczyzna] (O)--(A)--(B)--cycle;
+        \path[plaszczyzna] (O)--(B)--(C)--cycle;
+        \draw[bok] (O)--(A)--(B)--cycle;
+        \draw[bok] (O)--(C)--(A);
+        \draw[bok] (B)--(C);
+        \draw[wektor] (O)--(A) node[midway,below] {$\vect{a}$};
+        \draw[wektorB] (O)--(B) node[midway,above left] {$\vect{b}$};
+        \draw[wektorC] (O)--(C) node[midway,left] {$\vect{c}$};
+        \fill (O) circle (1.4pt) node[below left] {$O$};
+        \fill (A) circle (1.4pt) node[below right] {$A$};
+        \fill (B) circle (1.4pt) node[right] {$B$};
+        \fill (C) circle (1.4pt) node[above] {$C$};
+    \end{tikzpicture}
+    \caption{Czworościan o trzech krawędziach wychodzących z wierzchołka $O$.}
+    \label{fig:czworoscian}
+\end{figure}
 
 \subsubsection{Sprawdzanie współpłaszczyznowości trzech wektorów}
 
@@ -678,8 +1015,28 @@ Warunek ten jest równoważny liniowej zależności wektorów. Gdy iloczyn miesz
 Wektory $\vect{a}=[1,0,0]$, $\vect{b}=[0,1,0]$ i $\vect{c}=[1,1,0]$ są współpłaszczyznowe, ponieważ wszystkie leżą w płaszczyźnie $xy$. Nie są jednak wszystkie współliniowe. Ich iloczyn mieszany jest równy zeru, a ponadto $\vect{c}=\vect{a}+\vect{b}$, co bezpośrednio wykazuje ich liniową zależność.
 \end{przyklad}
 
-% RYSUNEK 20d (TikZiT): trzy niewspółliniowe wektory w jednej płaszczyźnie
-% (a=[1,0,0], b=[0,1,0], c=[1,1,0]); porównanie z c=[0,0,1].
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=.56cm,y=.56cm]
+        \draw[os] (0,0)--(3.6,0) node[right] {$x$};
+        \draw[os] (0,0)--(0,2.8) node[above] {$y$};
+        \draw[wektor] (0,0)--(2,0) node[below] {$\vect{a}$};
+        \draw[wektorB] (0,0)--(0,2) node[left] {$\vect{b}$};
+        \draw[wektorC] (0,0)--(2,2) node[above right] {$\vect{c}=\vect{a}+\vect{b}$};
+        \node at (1,-.85) {współpłaszczyznowe};
+        \begin{scope}[xshift=5cm]
+            \draw[os] (0,0)--(3.3,0) node[right] {$x$};
+            \draw[os] (0,0)--(-1.3,1.5) node[above left] {$y$};
+            \draw[os] (0,0)--(0,2.8) node[above] {$z$};
+            \draw[wektor] (0,0)--(2,0) node[below] {$\vect{a}$};
+            \draw[wektorB] (0,0)--(-1.1,1.3) node[above left] {$\vect{b}$};
+            \draw[wektorC] (0,0)--(0,2) node[above right] {$\vect{c}$};
+            \node at (1,-.85) {nie współpłaszczyznowe};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Wektory współpłaszczyznowe i liniowo niezależne w $\R^3$.}
+    \label{fig:wspolplaszczyznowosc}
+\end{figure}
 
 \section*{Podsumowanie}
 \addcontentsline{toc}{section}{Podsumowanie}

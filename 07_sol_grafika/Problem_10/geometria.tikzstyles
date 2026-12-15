@@ -1,0 +1,9 @@
+\tikzset{
+  os/.style={->,>=stealth,thin},
+  wektor/.style={->,>=stealth,line width=1pt,draw=blue!70!black},
+  wektorB/.style={->,>=stealth,line width=1pt,draw=red!75!black},
+  wektorC/.style={->,>=stealth,line width=1pt,draw=green!45!black},
+  pomoc/.style={dashed,gray!70,line width=.55pt},
+  bok/.style={line width=.75pt},
+  plaszczyzna/.style={fill=blue!10,draw=blue!45,line width=.6pt}
+}
